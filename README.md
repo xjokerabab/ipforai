@@ -73,7 +73,7 @@ sh /tmp/ipforai-check.sh
 
 ![ipforai 终端守门员实测输出](./docs/images/terminal-report.png)
 
-> 权威脚本地址：`https://ipforai.cc/sh`；本仓库 [`check.sh`](./check.sh) 为审阅镜像（`v3.8`）。
+> 权威脚本地址：`https://ipforai.cc/sh`；本仓库 [`check.sh`](./check.sh) 为审阅镜像（`v3.8.1`）。
 
 ---
 

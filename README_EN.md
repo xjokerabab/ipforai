@@ -59,7 +59,7 @@ curl -fsSL https://ipforai.cc/sh | sh -s -- -j
 
 ![ipforai Terminal Output](./docs/images/terminal-report.png)
 
-> Canonical URL: `https://ipforai.cc/sh`. [`check.sh`](./check.sh) is a review mirror (`v3.8`).
+> Canonical URL: `https://ipforai.cc/sh`. [`check.sh`](./check.sh) is a review mirror (`v3.8.1`).
 
 ---
 

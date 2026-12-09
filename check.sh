@@ -41,7 +41,7 @@ if [ -n "${IPFORAI_API:-}" ] && [ -z "${IPFORAI_WEB:-}" ]; then
   esac
 fi
 NET_TIMEOUT=8
-SCRIPT_VERSION="v3.8"
+SCRIPT_VERSION="v3.8.1"
 CHECK_STARTED_AT=$(date '+%Y-%m-%d %H:%M:%S' 2>/dev/null || echo '未知')
 CHECK_STARTED_EPOCH=$(date +%s 2>/dev/null || echo '')
 LOCAL_ZONE=$(date +%Z 2>/dev/null || echo '未知')
@@ -415,7 +415,7 @@ fi
 if [ -n "$PROXY_SET" ] && [ -n "$NO_PROXY_SET" ]; then
   NO_PROXY_HIT=$(printf '%s' "$NO_PROXY_SET" | tr ',' '\n' | tr '[:upper:]' '[:lower:]' | awk '
     function ends(s, t) { return length(s) > length(t) && substr(s, length(s) - length(t) + 1) == t }
-    BEGIN { n = split("anthropic.com claude.ai claude.com claudeusercontent.com openai.com chatgpt.com sora.com googleapis.com gemini.google.com aistudio.google.com clients6.google.com deepmind.google notebooklm.google bard.google.com makersuite.google.com accounts.google.com apis.google.com ogs.google.com recaptcha.net x.ai grok.com cursor.com cursor.sh cursorapi.com githubcopilot.com windsurf.com codeium.com statsig.com statsigapi.net oaistatsig.com featuregates.org growthbook.io datadoghq.com sentry.io mixpanel.com hcaptcha.com workos.com auth0.com", d, " ") }
+    BEGIN { n = split("anthropic.com anthropic.team ant.dev antspace.dev claude.ai claude.com claudeusercontent.com claudemcpclient.com claudemcpcontent.com clau.de claude.app claude.dev claude.new claude.site claudepages.dev claudestudio.com claude.fedstart.com openai.com chatgpt.com sora.com googleapis.com gemini.google.com aistudio.google.com clients6.google.com deepmind.google notebooklm.google bard.google.com makersuite.google.com accounts.google.com apis.google.com ogs.google.com recaptcha.net x.ai grok.com cursor.com cursor.sh cursorapi.com githubcopilot.com windsurf.com codeium.com statsig.com statsigapi.net oaistatsig.com featuregates.org growthbook.io datadoghq.com sentry.io mixpanel.com hcaptcha.com intercom.io intercomcdn.com sift.com withpersona.com workos.com auth0.com", d, " ") }
     {
       e = $0; gsub(/[[:space:]]/, "", e); sub(/^\*?\./, "", e);
       if (e == "") next;
@@ -439,7 +439,7 @@ for base_var in ANTHROPIC_BASE_URL OPENAI_BASE_URL GOOGLE_GEMINI_BASE_URL; do
     api.anthropic.com|api.openai.com|generativelanguage.googleapis.com) ;;
     *)
       printf '  %sAPI 地址%s  %s! %s 指向 %s（非官方地址）%s\n' "$DIM" "$R" "$YEL" "$base_var" "$base_host" "$R"
-      add_advice "$base_var 指向 $base_host，API 请求经中转 → 确认该服务可信；要直连官方请取消此变量"
+      add_advice "$base_var 指向 ${base_host}，API 请求经中转 → 确认该服务可信；要直连官方请取消此变量"
       ;;
   esac
 done
@@ -1109,7 +1109,7 @@ else
         add_advice "$c_name 网页与 API 出口不同 → 让 $c_web 与 $c_api_h 走同一代理节点"
       elif [ "$HAS_SPLIT_ROUTING" -eq 1 ] && [ -n "$DOMESTIC_IP" ] && { [ "$w_ip" = "$DOMESTIC_IP" ] || [ "$a_ip" = "$DOMESTIC_IP" ]; }; then
         printf '      网页：%s  |  API：%s  %s! 与国内基线相同（未进代理）%s\n' "$web_show" "$api_show" "$RED" "$R"
-        add_advice "$c_name 流量未进代理 → 在代理规则中加入 $c_web、$c_api_h"
+        add_advice "$c_name 流量未进代理 → 在代理规则中加入 ${c_web}、$c_api_h"
       else
         printf '      %s网页：%s  |  API：%s%s\n' "$DIM" "$web_show" "$api_show" "$R"
       fi
@@ -1282,7 +1282,7 @@ else
     if [ "$TEL_FAIL_N" -gt 3 ]; then
       add_advice "$TEL_FAIL_N 个遥测/鉴权域名连接失败（如 $TEL_FAIL_SAMPLE 等）→ 检查代理规则或网络连通性"
     else
-      add_advice "$TEL_FAIL_N 个遥测/鉴权域名连接失败（$TEL_FAIL_SAMPLE）→ 检查代理规则或网络连通性"
+      add_advice "$TEL_FAIL_N 个遥测/鉴权域名连接失败（${TEL_FAIL_SAMPLE}）→ 检查代理规则或网络连通性"
     fi
   fi
 
@@ -1637,7 +1637,7 @@ if [ -z "$TARGET_IP" ] && [ -n "$IP4" ] && [ -n "$IP6" ] && [ -s "$TMP/p_v4" ] &
     *[!0-9:]*) ;;
     *)
       if [ -n "$SCORE_V4" ] && [ -n "$SCORE_V6" ] && [ "$SCORE_IP" = "$IP6" ] && [ $(( SCORE_V4 - SCORE_V6 )) -ge 10 ]; then
-        add_advice "IPv4 出口基础分更高（$SCORE_V4 vs $SCORE_V6）→ 若作代理落地建议优先走 IPv4"
+        add_advice "IPv4 出口基础分更高（$SCORE_V4 vs ${SCORE_V6}）→ 若作代理落地建议优先走 IPv4"
       fi
       ;;
   esac
@@ -1948,7 +1948,7 @@ if [ "$OUT_MODE" != full ]; then
           s_item="$s_mark $c_name"
           [ -n "$api_ms" ] && s_item="$s_item $api_ms"
           if [ "$OFF_STATE" = "blocked" ] || [ "$OFF_STATE" = "partial" ]; then
-            s_item="$s_item（$OFF_NOTE）"
+            s_item="${s_item}（${OFF_NOTE}）"
           fi
           if [ "$sum_first" -eq 1 ]; then
             printf '%s' "$s_item"
