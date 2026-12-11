@@ -7,7 +7,7 @@ import { z } from "zod";
 const API_BASE = process.env.IPFORAI_API || "https://ipforai.cc";
 const V4_BASE = process.env.IPFORAI_V4_PROBE || "https://v4-probe.ipforai.cc";
 const TIMEOUT_MS = 10000;
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 
 // Node's fetch ignores HTTPS_PROXY / HTTP_PROXY. Users who route AI traffic
 // through a proxy would otherwise see their direct exit instead of the real one.
@@ -186,6 +186,81 @@ server.registerTool(
       });
     } catch (err) {
       return failure(`ipforai.cc ASN lookup failed: ${err.message}`);
+    }
+  },
+);
+
+server.registerTool(
+  "generate_test_address",
+  {
+    title: "Generate realistic test addresses",
+    description:
+      "Generate test addresses from ipforai.cc whose street, city and postal code really belong together " +
+      "(house number, name and phone are random). Choose by country/region code, by the location of a given IP, " +
+      "or, with no arguments, by this machine's exit IP (honoring HTTPS_PROXY). Covers 24 countries and regions " +
+      "including US (and its 5 sales-tax-free states), JP, KR, TW, HK, SG, GB, DE, FR and more. " +
+      "For form, checkout and signup testing only — not for fraud or impersonation.",
+    inputSchema: {
+      country: z
+        .string()
+        .optional()
+        .describe("Country code, e.g. JP, KR, US, GB; US_TAX_FREE for the 5 US sales-tax-free states. Takes priority over ip"),
+      region: z
+        .string()
+        .optional()
+        .describe("State/province code, ISO code or full name, e.g. TOKYO, JP-13, 東京都, CA. Requires country"),
+      ip: z.string().optional().describe("Generate for the country/region where this IPv4/IPv6 is located"),
+      count: z.number().int().min(1).max(10).optional().describe("How many addresses, 1-10 (default 1)"),
+      lang: z
+        .enum(["native", "en"])
+        .optional()
+        .describe("native = local script (default); en = English / romanized where supported (JP, KR, TW, ...)"),
+      seed: z
+        .number()
+        .int()
+        .min(0)
+        .max(4294967295)
+        .optional()
+        .describe("Same seed and arguments return the same addresses, for reproducible tests"),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  async ({ country, region, ip, count, lang, seed }) => {
+    const params = new URLSearchParams();
+    const put = (key, value) => {
+      const v = value == null ? "" : String(value).trim();
+      if (v) params.set(key, v);
+    };
+    put("cc", country);
+    put("region", region);
+    put("ip", ip);
+    put("count", count);
+    put("lang", lang);
+    put("seed", seed);
+    const query = params.toString();
+    try {
+      const res = await fetch(`${API_BASE}/address.json${query ? `?${query}` : ""}`, {
+        dispatcher,
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        headers: { "User-Agent": `ipforai-mcp/${VERSION}` },
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body) {
+        const detail = [body?.error, body?.message].filter(Boolean).join(": ") || `HTTP ${res.status}`;
+        const supported = Array.isArray(body?.supported) ? ` Supported: ${body.supported.join(", ")}` : "";
+        return failure(`ipforai.cc address generation failed: ${detail}${supported}`);
+      }
+      // Link straight to the same country/region on the web generator.
+      const page = new URLSearchParams();
+      const cc = body.match?.country;
+      if (typeof cc === "string" && /^[A-Z]{2}$/.test(cc)) {
+        page.set("cc", cc);
+        if (body.match.region) page.set("region", body.match.region);
+      }
+      const pageQuery = page.toString();
+      return result({ ...body, url: `${API_BASE}/address-generator${pageQuery ? `?${pageQuery}` : ""}` });
+    } catch (err) {
+      return failure(`ipforai.cc address generation failed: ${err.message}`);
     }
   },
 );

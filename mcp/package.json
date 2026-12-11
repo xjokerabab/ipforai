@@ -1,8 +1,8 @@
 {
   "name": "ipforai-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "mcpName": "cc.ipforai/ipforai",
-  "description": "MCP server for ipforai.cc: check exit IP, AI official status (weather), regional API reachability, and ASN/datacenter classification.",
+  "description": "MCP server for ipforai.cc: check exit IP, AI official status (weather), regional API reachability, ASN/datacenter classification, and realistic test address generation.",
   "type": "module",
   "bin": {
     "ipforai-mcp": "index.js"
@@ -21,7 +21,9 @@
     "proxy",
     "chatgpt",
     "claude",
-    "ai"
+    "ai",
+    "test-data",
+    "address-generator"
   ],
   "homepage": "https://ipforai.cc",
   "repository": {
