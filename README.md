@@ -20,6 +20,7 @@
 - **AI 官方支持地区**：[ipforai.cc/regions](https://ipforai.cc/regions) — 10 个核心节点地区与 9 项网页 / App / API 官方支持清单对照
 - **分流规则体检**：[ipforai.cc/rules](https://ipforai.cc/rules) — 提供 Clash / Mihomo、Surge、Sing-box、Quantumult X 官方规则集订阅，并支持浏览器本地查漏 89 个核心、编程工具、扩展 AI 与鉴权遥测域名
 - **ASN 与机房库**：[ipforai.cc/datacenters](https://ipforai.cc/datacenters) — 全球 12 万+ ASN 实时反查，支持单 ASN 深度档案（`/asn/as<num>`）与 IRR 托管转租子网拆解
+- **随机地址生成器**：[ipforai.cc/address-generator](https://ipforai.cc/address-generator) — 覆盖 24 个国家/地区及美国全 50 州与五大免税州，街道、城市、邮编真实对应，支持 JSON/CSV 导出与免费 API
 - **排查指南**：[ipforai.cc/guides](https://ipforai.cc/guides) — 按打不开、验证循环、地区不可用、终端代理等症状排查
 
 ---
@@ -79,7 +80,9 @@ sh /tmp/ipforai-check.sh
 
 ## 开发者接口、徽章与 MCP
 
-### JSON API（`GET /json`）
+### 免费 JSON API（免注册，无 Key）
+
+#### 1. IP 与 AI 可用性查询（`GET /json` · 60 次/分钟/IP）
 
 ```bash
 curl -fsSL 'https://ipforai.cc/json'
@@ -87,7 +90,19 @@ curl -4 -fsSL 'https://ipforai.cc/json'
 curl -fsSL 'https://ipforai.cc/json?ip=8.8.8.8'
 ```
 
-字段与稳定性说明：[docs/api.zh.md](./docs/api.zh.md) · 示例：[examples/sample.json](./examples/sample.json)
+字段、限流与稳定性说明：[docs/api.zh.md](./docs/api.zh.md) · 官网说明：[ipforai.cc/cli#json-api](https://ipforai.cc/cli#json-api) · 示例：[examples/sample.json](./examples/sample.json)
+
+#### 2. 随机测试地址 API（`GET /address.json` · 30 次/分钟/IP · CORS 全开）
+
+适合表单校验、国际化与 QA 自动化测试；街道、城市、邮编真实对应，覆盖 24 个国家/地区及美国五大免税州（`US_TAX_FREE`）：
+
+```bash
+curl -fsSL 'https://ipforai.cc/address.json?cc=JP&region=TOKYO&count=5'
+curl -fsSL 'https://ipforai.cc/address.json?ip=8.8.8.8'
+curl -fsSL 'https://ipforai.cc/address.json'
+```
+
+字段、限流与稳定性说明：[docs/address-api.zh.md](./docs/address-api.zh.md) · 官网文档：[ipforai.cc/address-generator/api](https://ipforai.cc/address-generator/api) · 示例：[examples/address-sample.json](./examples/address-sample.json)
 
 ### README 评分徽章
 
@@ -105,7 +120,7 @@ curl -fsSL 'https://ipforai.cc/json?ip=8.8.8.8'
 claude mcp add ipforai -- npx -y ipforai-mcp
 ```
 
-提供 `check_my_ip`（本机出口）、`lookup_ip`（指定 IP）、`check_ai_weather`（官方状态与 7 地区连通）和 `lookup_asn`（全球 ASN 反查）四个工具，详见 [mcp/README.md](./mcp/README.md)。
+提供 `check_my_ip`（本机出口）、`lookup_ip`（指定 IP）、`check_ai_weather`（官方状态与 7 地区连通）、`lookup_asn`（全球 ASN 反查）和 `generate_test_address`（生成真实对应街道邮编的测试地址）五个工具，详见 [mcp/README.md](./mcp/README.md)。
 
 ---
 

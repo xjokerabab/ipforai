@@ -1,0 +1,33 @@
+{
+  "match": {
+    "source": "cc",
+    "matched": true,
+    "regionMatched": true,
+    "country": "JP",
+    "region": "TOKYO",
+    "regionName": "东京都"
+  },
+  "count": 1,
+  "addresses": [
+    {
+      "fullName": "大野 健司",
+      "firstName": "健司",
+      "lastName": "大野",
+      "street": "西野川 1-15-5",
+      "city": "狛江市",
+      "state": "東京都",
+      "stateCode": "TOKYO",
+      "postal": "201-0001",
+      "country": "日本",
+      "countryCode": "JP",
+      "phone": "+81 70-7873-1566",
+      "timezone": "Asia/Tokyo",
+      "locale": "ja-JP",
+      "currency": "JPY",
+      "dialCode": "+81",
+      "fullAddress": "〒201-0001 東京都狛江市西野川 1-15-5"
+    }
+  ],
+  "notice": "测试数据：街道、城市、邮编来自真实地址库并彼此对应；门牌号在实际号段内随机选取，姓名、电话随机生成，与实际住户无关；请勿用于欺诈或冒用身份。",
+  "docs": "https://ipforai.cc/address-generator/api"
+}

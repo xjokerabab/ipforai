@@ -20,6 +20,7 @@ Instantly see the exit IP, region, official status, and low-level leaks (WebRTC,
 - **AI Supported Regions**: [ipforai.cc/regions](https://ipforai.cc/regions) — Official Web / App / API eligibility across 10 major node regions
 - **Routing Checker & Rulesets**: [ipforai.cc/rules](https://ipforai.cc/rules) — Hosted Clash / Mihomo, Surge, Sing-box, and Quantumult X rulesets plus client-side checks for 89 core, coding-tool, extended AI, auth, and telemetry domains
 - **ASN & Datacenter DB**: [ipforai.cc/datacenters](https://ipforai.cc/datacenters) — 120k+ global ASNs with PeeringDB metadata and per-ASN deep pages (`/asn/as<num>`) with IRR leased-hosting breakdowns
+- **Random Address Generator**: [ipforai.cc/address-generator](https://ipforai.cc/address-generator) — Realistic matching street, city, and postal test addresses across 24 countries/regions (plus all 50 US states & 5 sales-tax-free states) with JSON/CSV export and a free API
 
 ---
 
@@ -63,18 +64,36 @@ curl -fsSL https://ipforai.cc/sh | sh -s -- -j
 
 ---
 
-## JSON API, Badge & MCP
+## Free APIs, Badge & MCP
+
+### IP & AI Availability API (`GET /json` · 60 req/min/IP)
 
 ```bash
 curl -fsSL 'https://ipforai.cc/json'
 curl -fsSL 'https://ipforai.cc/json?ip=8.8.8.8'
 ```
 
+Docs: [docs/api.md](./docs/api.md) ([中文](./docs/api.zh.md)) · Example: [examples/sample.json](./examples/sample.json)
+
+### Realistic Test Address API (`GET /address.json` · 30 req/min/IP · Open CORS)
+
+For form validation, localization, and QA automation testing across 24 countries/regions (plus `US_TAX_FREE`):
+
+```bash
+curl -fsSL 'https://ipforai.cc/address.json?cc=JP&region=TOKYO&count=5'
+curl -fsSL 'https://ipforai.cc/address.json?ip=8.8.8.8'
+curl -fsSL 'https://ipforai.cc/address.json'
+```
+
+Docs: [docs/address-api.md](./docs/address-api.md) ([中文](./docs/address-api.zh.md)) · Web docs: [ipforai.cc/address-generator/api](https://ipforai.cc/address-generator/api) · Example: [examples/address-sample.json](./examples/address-sample.json)
+
+### Badge & MCP
+
 ```bash
 claude mcp add ipforai -- npx -y ipforai-mcp
 ```
 
-4 tools: `check_my_ip`, `lookup_ip`, `check_ai_weather`, and `lookup_asn`. Docs: [docs/api.md](./docs/api.md) · [docs/badge.md](./docs/badge.md) · [mcp/README.md](./mcp/README.md)
+5 tools: `check_my_ip`, `lookup_ip`, `check_ai_weather`, `lookup_asn`, and `generate_test_address`. Docs: [docs/badge.md](./docs/badge.md) · [mcp/README.md](./mcp/README.md)
 
 ---
 
